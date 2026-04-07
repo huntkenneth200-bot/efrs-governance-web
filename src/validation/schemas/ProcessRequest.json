@@ -1,0 +1,13 @@
+{
+  "$id": "ProcessRequest",
+  "type": "object",
+  "properties": {
+    "documentId": { "type": "string" },
+    "tenantId":   { "type": "string" },
+    "eventType":  { "type": "string" },
+    "occurredAt": { "type": "string" },
+    "payload":    { "type": "object" }
+  },
+  "required": ["documentId", "tenantId", "eventType", "occurredAt", "payload"],
+  "additionalProperties": false
+}
