@@ -1,4 +1,5 @@
-import Ajv, { ValidateFunction } from "ajv";
+import Ajv from "ajv";
+import type { ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
 import ProcessRequestSchema from "./schemas/ProcessRequest.json";
 import { AppError } from "../middleware/error.middleware";
@@ -42,7 +43,7 @@ export function validateOrThrow(schemaName: string, data: unknown): unknown {
     throw new AppError(
       "VALIDATION_ERROR",
       "Request validation failed",
-      { errors: (validate.errors ?? []) as Record<string, unknown>[] },
+      { errors: (validate.errors ?? []) as unknown as Record<string, unknown>[] },
       400
     );
   }
